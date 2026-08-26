@@ -116,3 +116,12 @@ nnUNet_results = join(base, 'nnUNet_results') # or change to os.environ.get('nnU
 
 We acknowledge all the authors of the employed public datasets, allowing the community to use these valuable resources for research purposes. We also thank the authors of [nnU-Net](https://github.com/MIC-DKFZ/nnUNet) and [Mamba](https://github.com/state-spaces/mamba) for making their valuable code publicly available.
 
+
+
+## Mes notes
+
+sur le cluster in2p3, on peut utiliser la dernière version de chaque librairie pour les gpuh100
+Mais pour les gpuv100, il faut suivre ses étapes:
+- installer le pytorch donner par le readme (le problème principale c'est que les v100 sont vieille il faut donc une version de cuda plus vieille)
+- installer une version inférieur à la 2 pour la librairie mamba-ssm
+- installer la version "transformers==4.36.2"

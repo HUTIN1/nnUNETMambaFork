@@ -6,10 +6,12 @@ import torch
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch import nn
+from nnunetv2.training.nnUNetTrainer.variants.data_augmentation.nnUNetTrainerNoMirroring import nnUNetTrainerNoMirroring
+
 
 from monai.networks.nets import SwinUNETR
 
-class nnUNetTrainerSwinUNETR(nnUNetTrainerNoDeepSupervision):
+class nnUNetTrainerSwinUNETR(nnUNetTrainerNoDeepSupervision,nnUNetTrainerNoMirroring):
     """
     Swin-UNETR default configuration
     """

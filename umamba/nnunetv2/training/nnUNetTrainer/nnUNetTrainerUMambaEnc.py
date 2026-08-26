@@ -1,10 +1,20 @@
 from nnunetv2.training.nnUNetTrainer.nnUNetTrainer import nnUNetTrainer
+from nnunetv2.training.nnUNetTrainer.variants.data_augmentation.nnUNetTrainerNoMirroring import nnUNetTrainerNoMirroring
 from nnunetv2.utilities.plans_handling.plans_handler import ConfigurationManager, PlansManager
+import torch
 from torch import nn
 from nnunetv2.nets.UMambaEnc_3d import get_umamba_enc_3d_from_plans
 from nnunetv2.nets.UMambaEnc_2d import get_umamba_enc_2d_from_plans
 
-class nnUNetTrainerUMambaEnc(nnUNetTrainer):
+class nnUNetTrainerUMambaEnc(nnUNetTrainerNoMirroring):
+    def __init__(self,  plans: dict, configuration: str, fold: int, dataset_json: dict, unpack_dataset: bool = True,
+                 device: torch.device = torch.device('cuda')):
+        super().__init__(plans, configuration, fold, dataset_json, unpack_dataset, device)
+
+        self.grad_scaler = None
+        self.initial_lr = 8e-4
+        self.weight_decay = 0.01
+        
     @staticmethod
     def build_network_architecture(plans_manager: PlansManager,
                                    dataset_json,
